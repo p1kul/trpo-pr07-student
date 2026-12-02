@@ -1,15 +1,16 @@
-# Практическая работа №7 — PHP MVC интернет-магазин
+# Практическая работа №7 — PHP MVC-магазин
 
-Каркас MVC: `public/index.php` → `Router` → контроллер → `View`. Есть главная, каталог с тремя тестовыми товарами и страница 404. Использованы PHP, HTML, CSS.
+Каркас интернет-магазина на PHP, HTML, CSS: единая точка входа, Router, контроллеры, общий layout и 404. Использованы оригинальные `data/routes.csv`, `data/pages.json`, `public/assets/shop-logo.svg`.
 
-Запуск на Mac из корня проекта:
+Запуск в терминале из папки проекта: `php -S localhost:8000 -t public public/router.php`.
 
-```bash
-php -S localhost:8000 -t public public/router.php
-```
+Маршруты из dataset:
 
-Открыть http://localhost:8000/, http://localhost:8000/catalog и http://localhost:8000/unknown.
+| URL | Контроллер | View |
+|---|---|---|
+| `/` | HomeController::index | home.php |
+| `/catalog` | CatalogController::index | catalog/index.php |
+| `/about` | HomeController::about | page.php |
+| `/missing` | ErrorController::notFound | 404.php (404) |
 
-**Dataset:** перенести оригинальные `dataset/routes.csv` → `data/routes.csv`, `dataset/pages.json` → `data/pages.json`, `dataset/assets/shop-logo.svg` → `public/assets/shop-logo.svg`. Эти файлы не были приложены к заданию в чате. Адреса из routes.csv подключаются через `public/index.php`; для остальных страниц содержимое берётся из pages.json.
-
-**Маршрут — контроллер — вид:** `/` — `HomeController` — `home.php`; `/catalog` — `CatalogController` — `catalog/index.php`; остальные адреса из `routes.csv` — `PageController` — `page.php` (при отсутствии данных — `404.php`); неизвестные — `404.php`.
+Неизвестный URL тоже возвращает 404. В работе №7 каталог содержит три учебных тестовых товара.
