@@ -2,7 +2,7 @@
 
 Каркас интернет-магазина на PHP, HTML, CSS: единая точка входа, Router, контроллеры, общий layout и 404. Использованы оригинальные `data/routes.csv`, `data/pages.json`, `public/assets/shop-logo.svg`.
 
-Запуск в терминале из папки проекта: `php -S localhost:8000 -t public public/router.php`.
+Запуск в терминале из папки проекта: `php -S localhost:8030 -t public public/router.php`.
 
 Маршруты из dataset:
 
